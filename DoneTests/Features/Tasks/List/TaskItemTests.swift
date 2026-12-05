@@ -45,22 +45,36 @@ final class TaskItemTests: XCTestCase {
         XCTAssertEqual(task.completionDate, completionDate)
     }
 
-    func test_inMemoryContainer_persistsTaskItem() throws {
+    func test_inMemoryContainer_persistsAllTaskListContent() throws {
         let configuration = ModelConfiguration(isStoredInMemoryOnly: true)
         let container = try ModelContainer(
             for: TaskItem.self,
             configurations: configuration
         )
         let context = ModelContext(container)
-        let task = TaskItem(title: "Review foundation")
+        let incompleteTask = TaskItem(
+            title: "Review foundation",
+            notes: "Check the model container"
+        )
+        let completedTask = TaskItem(
+            title: "Sketch the list",
+            isCompleted: true
+        )
 
-        context.insert(task)
+        context.insert(incompleteTask)
+        context.insert(completedTask)
         try context.save()
 
         let persistedTasks = try context.fetch(FetchDescriptor<TaskItem>())
 
-        XCTAssertEqual(persistedTasks.count, 1)
-        XCTAssertEqual(persistedTasks.first?.identifier, task.identifier)
-        XCTAssertEqual(persistedTasks.first?.title, "Review foundation")
+        XCTAssertEqual(persistedTasks.count, 2)
+        XCTAssertTrue(persistedTasks.contains {
+            $0.title == "Review foundation"
+                && $0.notes == "Check the model container"
+                && !$0.isCompleted
+        })
+        XCTAssertTrue(persistedTasks.contains {
+            $0.title == "Sketch the list" && $0.isCompleted
+        })
     }
 }

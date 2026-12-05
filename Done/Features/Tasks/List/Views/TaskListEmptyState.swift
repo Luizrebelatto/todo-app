@@ -3,6 +3,7 @@ import SwiftUI
 struct TaskListEmptyState: View {
     let title: String
     let message: String
+    let accessibilityIdentifier: String
 
     var body: some View {
         VStack(spacing: DoneSpacing.medium) {
@@ -25,5 +26,6 @@ struct TaskListEmptyState: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .padding(DoneSpacing.extraLarge)
         .accessibilityElement(children: .combine)
+        .accessibilityIdentifier(accessibilityIdentifier)
     }
 }
