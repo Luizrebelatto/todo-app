@@ -14,12 +14,17 @@ let package = Package(
     targets: [
         .target(
             name: "DoneModel",
-            path: "Done/Features/TaskList/Models"
+            path: "Done/Features/Tasks/List",
+            exclude: ["Views"],
+            sources: [
+                "Models/TaskItem.swift",
+                "ViewModels/TaskListViewModel.swift"
+            ]
         ),
         .testTarget(
             name: "DoneModelTests",
             dependencies: ["DoneModel"],
-            path: "DoneTests/Features/TaskList"
+            path: "DoneTests/Features/Tasks/List"
         )
     ]
 )
