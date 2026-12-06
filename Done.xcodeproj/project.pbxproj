@@ -14,6 +14,7 @@
 		A7C0A7C0A7C0A7C0A7C0A7C0 /* EditTaskView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7C0B7C0B7C0B7C0B7C0B7C0 /* EditTaskView.swift */; };
 		A3C0A3C0A3C0A3C0A3C0A3C0 /* CreateTaskViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3C0B3C0B3C0B3C0B3C0B3C0 /* CreateTaskViewModelTests.swift */; };
 		A4C0A4C0A4C0A4C0A4C0A4C0 /* TaskCreationFlowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4C0B4C0B4C0B4C0B4C0B4C0 /* TaskCreationFlowTests.swift */; };
+		A8C0A8C0A8C0A8C0A8C0A8C0 /* EditTaskViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8C0B8C0B8C0B8C0B8C0B8C0 /* EditTaskViewModelTests.swift */; };
 		18BE47844F6A4DC66F5A5ECA /* TaskListEmptyState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86C020703B83139839CCF23A /* TaskListEmptyState.swift */; };
 		23F95D12605FFF8EEB15ED55 /* TaskItemTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56E6698E527F21A22AE46054 /* TaskItemTests.swift */; };
 		28A1F5C8A9B44F11A2F68D03 /* TaskListViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DC99E63A01F4B41A7341D8A /* TaskListViewModelTests.swift */; };
@@ -50,6 +51,7 @@
 		B7C0B7C0B7C0B7C0B7C0B7C0 /* EditTaskView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = EditTaskView.swift; path = Features/Tasks/Edit/Views/EditTaskView.swift; sourceTree = "<group>"; };
 		B3C0B3C0B3C0B3C0B3C0B3C0 /* CreateTaskViewModelTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = CreateTaskViewModelTests.swift; path = Features/Tasks/Create/CreateTaskViewModelTests.swift; sourceTree = "<group>"; };
 		B4C0B4C0B4C0B4C0B4C0B4C0 /* TaskCreationFlowTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = TaskCreationFlowTests.swift; path = Features/Tasks/TaskCreationFlowTests.swift; sourceTree = "<group>"; };
+		B8C0B8C0B8C0B8C0B8C0B8C0 /* EditTaskViewModelTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = EditTaskViewModelTests.swift; path = Features/Tasks/Edit/EditTaskViewModelTests.swift; sourceTree = "<group>"; };
 		75F9EDB1B381573AE5922918 /* DoneApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DoneApp.swift; path = App/DoneApp.swift; sourceTree = "<group>"; };
 		86C020703B83139839CCF23A /* TaskListEmptyState.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = TaskListEmptyState.swift; path = Features/Tasks/List/Views/TaskListEmptyState.swift; sourceTree = "<group>"; };
 		9594CE88C7B6237CC23A2DA4 /* DoneTypography.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DoneTypography.swift; path = Core/DesignSystem/DoneTypography.swift; sourceTree = "<group>"; };
@@ -97,6 +99,7 @@
 				6DC99E63A01F4B41A7341D8A /* TaskListViewModelTests.swift */,
 				B3C0B3C0B3C0B3C0B3C0B3C0 /* CreateTaskViewModelTests.swift */,
 				B4C0B4C0B4C0B4C0B4C0B4C0 /* TaskCreationFlowTests.swift */,
+				B8C0B8C0B8C0B8C0B8C0B8C0 /* EditTaskViewModelTests.swift */,
 			);
 			name = DoneTests;
 			path = DoneTests;
@@ -243,6 +246,7 @@
 				28A1F5C8A9B44F11A2F68D03 /* TaskListViewModelTests.swift in Sources */,
 				A3C0A3C0A3C0A3C0A3C0A3C0 /* CreateTaskViewModelTests.swift in Sources */,
 				A4C0A4C0A4C0A4C0A4C0A4C0 /* TaskCreationFlowTests.swift in Sources */,
+				A8C0A8C0A8C0A8C0A8C0A8C0 /* EditTaskViewModelTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -4,6 +4,7 @@ import Foundation
 @MainActor
 final class TaskListViewModel: ObservableObject {
     @Published var isPresentingCreateTask = false
+    @Published var taskBeingEdited: TaskItem?
 
     let navigationTitle = "Tasks"
     let emptyStateTitle = "No tasks yet"
@@ -16,9 +17,14 @@ final class TaskListViewModel: ObservableObject {
     let emptyStateAccessibilityIdentifier = "taskList.emptyState"
     let createTaskButtonAccessibilityIdentifier = "taskList.createTaskButton"
     let createTaskSheetAccessibilityIdentifier = "taskList.createTaskSheet"
+    let editTaskSheetAccessibilityIdentifier = "taskList.editTaskSheet"
 
     func presentCreateTask() {
         isPresentingCreateTask = true
+    }
+
+    func presentEditTask(_ task: TaskItem) {
+        taskBeingEdited = task
     }
 
     func notesText(for task: TaskItem) -> String? {

@@ -3,10 +3,8 @@ import SwiftUI
 
 /// Edits the title and notes of an existing task.
 ///
-/// Phase 1 scope: the form is fully interactive and validated, but Save does
-/// not yet write to SwiftData. `onSave` is the seam a later phase fills in
-/// (applying `ValidatedInput` to `task` and saving the `ModelContext`), which
-/// keeps persistence out of this view until the feature owns it.
+/// The form edits copies of the task's values; the task itself is only
+/// touched on Save, so Cancel discards changes by simply dismissing.
 @MainActor
 struct EditTaskView: View {
     private enum Field: Hashable {
@@ -14,14 +12,15 @@ struct EditTaskView: View {
         case notes
     }
 
-    /// The task being edited. Held unmodified in phase 1; a later phase
-    /// applies the validated form values to it.
+    /// The task being edited. Mutated only when Save succeeds validation.
     let task: TaskItem
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.modelContext) private var modelContext
 
     @StateObject private var viewModel: EditTaskViewModel
     @FocusState private var focusedField: Field?
+    @State private var isShowingSaveError = false
 
     private let onSave: (EditTaskViewModel.ValidatedInput) -> Void
 
@@ -121,6 +120,11 @@ struct EditTaskView: View {
             }
         }
         .tint(DoneColors.accent)
+        .alert("Unable to Save Task", isPresented: $isShowingSaveError) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text("The changes couldn't be saved. Try again.")
+        }
         .onAppear {
             focusedField = .title
         }
@@ -132,8 +136,19 @@ struct EditTaskView: View {
             return
         }
 
-        onSave(input)
-        dismiss()
+        let previousTitle = task.title
+        let previousNotes = task.notes
+        input.apply(to: task)
+
+        do {
+            try modelContext.save()
+            onSave(input)
+            dismiss()
+        } catch {
+            task.title = previousTitle
+            task.notes = previousNotes
+            isShowingSaveError = true
+        }
     }
 
     private func cancelChanges() {

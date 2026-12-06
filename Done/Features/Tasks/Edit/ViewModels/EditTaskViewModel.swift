@@ -13,6 +13,12 @@ final class EditTaskViewModel: ObservableObject {
     struct ValidatedInput: Equatable {
         let title: String
         let notes: String?
+
+        /// Writes the edited values onto `task`, leaving every other field alone.
+        func apply(to task: TaskItem) {
+            task.title = title
+            task.notes = notes
+        }
     }
 
     @Published var title: String
