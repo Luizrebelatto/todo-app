@@ -10,6 +10,8 @@
 		0716FEFCEA0235945F9288E3 /* TaskListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E4A39F6B0C50E46AF2D935C /* TaskListViewModel.swift */; };
 		A1C0A1C0A1C0A1C0A1C0A1C0 /* CreateTaskViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1C0B1C0B1C0B1C0B1C0B1C0 /* CreateTaskViewModel.swift */; };
 		A2C0A2C0A2C0A2C0A2C0A2C0 /* CreateTaskView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2C0B2C0B2C0B2C0B2C0B2C0 /* CreateTaskView.swift */; };
+		A6C0A6C0A6C0A6C0A6C0A6C0 /* EditTaskViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6C0B6C0B6C0B6C0B6C0B6C0 /* EditTaskViewModel.swift */; };
+		A7C0A7C0A7C0A7C0A7C0A7C0 /* EditTaskView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7C0B7C0B7C0B7C0B7C0B7C0 /* EditTaskView.swift */; };
 		A3C0A3C0A3C0A3C0A3C0A3C0 /* CreateTaskViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3C0B3C0B3C0B3C0B3C0B3C0 /* CreateTaskViewModelTests.swift */; };
 		A4C0A4C0A4C0A4C0A4C0A4C0 /* TaskCreationFlowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4C0B4C0B4C0B4C0B4C0B4C0 /* TaskCreationFlowTests.swift */; };
 		18BE47844F6A4DC66F5A5ECA /* TaskListEmptyState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86C020703B83139839CCF23A /* TaskListEmptyState.swift */; };
@@ -44,6 +46,8 @@
 		6DC99E63A01F4B41A7341D8A /* TaskListViewModelTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = TaskListViewModelTests.swift; path = Features/Tasks/List/TaskListViewModelTests.swift; sourceTree = "<group>"; };
 		B1C0B1C0B1C0B1C0B1C0B1C0 /* CreateTaskViewModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = CreateTaskViewModel.swift; path = Features/Tasks/Create/ViewModels/CreateTaskViewModel.swift; sourceTree = "<group>"; };
 		B2C0B2C0B2C0B2C0B2C0B2C0 /* CreateTaskView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = CreateTaskView.swift; path = Features/Tasks/Create/Views/CreateTaskView.swift; sourceTree = "<group>"; };
+		B6C0B6C0B6C0B6C0B6C0B6C0 /* EditTaskViewModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = EditTaskViewModel.swift; path = Features/Tasks/Edit/ViewModels/EditTaskViewModel.swift; sourceTree = "<group>"; };
+		B7C0B7C0B7C0B7C0B7C0B7C0 /* EditTaskView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = EditTaskView.swift; path = Features/Tasks/Edit/Views/EditTaskView.swift; sourceTree = "<group>"; };
 		B3C0B3C0B3C0B3C0B3C0B3C0 /* CreateTaskViewModelTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = CreateTaskViewModelTests.swift; path = Features/Tasks/Create/CreateTaskViewModelTests.swift; sourceTree = "<group>"; };
 		B4C0B4C0B4C0B4C0B4C0B4C0 /* TaskCreationFlowTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = TaskCreationFlowTests.swift; path = Features/Tasks/TaskCreationFlowTests.swift; sourceTree = "<group>"; };
 		75F9EDB1B381573AE5922918 /* DoneApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DoneApp.swift; path = App/DoneApp.swift; sourceTree = "<group>"; };
@@ -120,6 +124,8 @@
 				E82B9C5B62F4886B08178178 /* TaskListView.swift */,
 				B1C0B1C0B1C0B1C0B1C0B1C0 /* CreateTaskViewModel.swift */,
 				B2C0B2C0B2C0B2C0B2C0B2C0 /* CreateTaskView.swift */,
+				B6C0B6C0B6C0B6C0B6C0B6C0 /* EditTaskViewModel.swift */,
+				B7C0B7C0B7C0B7C0B7C0B7C0 /* EditTaskView.swift */,
 			);
 			name = Done;
 			path = Done;
@@ -255,6 +261,8 @@
 				B94CD2CCBC498CE542EBAF11 /* TaskListView.swift in Sources */,
 				A1C0A1C0A1C0A1C0A1C0A1C0 /* CreateTaskViewModel.swift in Sources */,
 				A2C0A2C0A2C0A2C0A2C0A2C0 /* CreateTaskView.swift in Sources */,
+				A6C0A6C0A6C0A6C0A6C0A6C0 /* EditTaskViewModel.swift in Sources */,
+				A7C0A7C0A7C0A7C0A7C0A7C0 /* EditTaskView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

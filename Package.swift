@@ -17,12 +17,14 @@ let package = Package(
             path: "Done/Features/Tasks",
             exclude: [
                 "Create/Views",
+                "Edit/Views",
                 "List/Views"
             ],
             sources: [
                 "List/Models/TaskItem.swift",
                 "List/ViewModels/TaskListViewModel.swift",
-                "Create/ViewModels/CreateTaskViewModel.swift"
+                "Create/ViewModels/CreateTaskViewModel.swift",
+                "Edit/ViewModels/EditTaskViewModel.swift"
             ]
         ),
         .testTarget(
