@@ -32,6 +32,26 @@ struct TaskListView: View {
             }
             .background(DoneColors.canvas)
             .navigationTitle(viewModel.navigationTitle)
+            .toolbar {
+                ToolbarItem(placement: .primaryAction) {
+                    Button(
+                        viewModel.createTaskButtonTitle,
+                        systemImage: viewModel.createTaskButtonSymbolName,
+                        action: viewModel.presentCreateTask
+                    )
+                    .accessibilityIdentifier(
+                        viewModel.createTaskButtonAccessibilityIdentifier
+                    )
+                }
+            }
+            .sheet(isPresented: $viewModel.isPresentingCreateTask) {
+                NavigationStack {
+                    CreateTaskView()
+                }
+                .accessibilityIdentifier(
+                    viewModel.createTaskSheetAccessibilityIdentifier
+                )
+            }
         }
         .tint(DoneColors.accent)
         .accessibilityIdentifier(viewModel.screenAccessibilityIdentifier)
