@@ -18,13 +18,18 @@ struct TaskListView: View {
                     )
                 } else {
                     List(tasks) { task in
-                        TaskRowView(
-                            title: task.title,
-                            notes: viewModel.notesText(for: task),
-                            isCompleted: task.isCompleted,
-                            completionStatusText: viewModel.completionStatusText(for: task),
-                            accessibilityIdentifier: viewModel.rowAccessibilityIdentifier(for: task)
-                        )
+                        Button {
+                            viewModel.presentEditTask(task)
+                        } label: {
+                            TaskRowView(
+                                title: task.title,
+                                notes: viewModel.notesText(for: task),
+                                isCompleted: task.isCompleted,
+                                completionStatusText: viewModel.completionStatusText(for: task),
+                                accessibilityIdentifier: viewModel.rowAccessibilityIdentifier(for: task)
+                            )
+                        }
+                        .buttonStyle(.plain)
                     }
                     .listStyle(.insetGrouped)
                     .accessibilityIdentifier(viewModel.listAccessibilityIdentifier)
@@ -50,6 +55,14 @@ struct TaskListView: View {
                 }
                 .accessibilityIdentifier(
                     viewModel.createTaskSheetAccessibilityIdentifier
+                )
+            }
+            .sheet(item: $viewModel.taskBeingEdited) { task in
+                NavigationStack {
+                    EditTaskView(task: task)
+                }
+                .accessibilityIdentifier(
+                    viewModel.editTaskSheetAccessibilityIdentifier
                 )
             }
         }
